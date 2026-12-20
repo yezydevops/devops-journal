@@ -1,0 +1,17 @@
+[Unit]
+Description=Hello app (Day 2 lab)
+After=network.target
+
+[Service]
+User=appuser
+Group=appuser
+WorkingDirectory=/opt/hello-app
+Environment=PYTHONUNBUFFERED=1
+Environment=PORT=8000
+ExecStart=/usr/bin/python3 /opt/hello-app/app.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+
